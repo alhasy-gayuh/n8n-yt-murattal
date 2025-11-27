@@ -1,0 +1,581 @@
+{
+  "name": "Auto Murottal YouTube(pixabay)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        96,
+        -176
+      ],
+      "id": "40edda85-accf-434e-8ac0-1a053ba3d810",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Generate complete YouTube metadata based on the JSON configuration below.\n\nCONFIG:\n{\n  \"surah_name\": \"{{ $json.data.current_surah }}\",\n  \"surah_meaning\": \"{{$json.data.surah_meaning}}\",\n  \"duration_minutes\": {{$json.data.duration_minutes}}\n}\n\nGuidelines:\n1. Output must be in English.\n2. Reflect the surah meaning, emotional tone, and traditional virtues (fadhilah) in a natural,\n   non-exaggerated way. It is allowed to mention themes such as:\n   - protection,\n   - blessing,\n   - ease of sustenance,\n   - spiritual comfort,\n   - healing of the heart,\n   - peace,\n   - reflection,\n   - warding off negativity,\n   - hope and guidance.\n   Use these gently, not as guarantees.\n3. Infer:\n   - theme,\n   - emotional tone,\n   - spiritual benefits,\n   - natural use-cases (night routine, sleep, focus, reflection, relieving stress, etc.)\n4. Metadata must feel:\n   - warm,\n   - spiritual,\n   - calming,\n   - inviting,\n   - SEO-friendly,\n   - respectful to Islamic tradition,\n   - not manipulative or extreme.\n\nPixabay video search queries:\n- You must generate 1 short search queries for nature / landscape / abstract calm backgrounds.\n- Put them in the field \"pixabay_queries\".\n- Each query:\n  - MUST be a simple phrase (2–5 words).\n  - MUST be under 100 characters.\n  - MUST NOT be a long sentence.\n  - Should be in Indonesia.\n  - Should match the emotional tone of the surah (night, calm, sea, sky, forest, etc.).\n\nProduce output using this JSON structure exactly:\n\n{\n  \"title\": \"...\",\n  \"alt_title\": \"...\",\n  \"description\": \"...\",\n  \"short_description\": \"...\",\n  \"tags\": [\"...\", \"...\"],\n  \"hashtags\": [\"#...\", \"#...\", \"#...\"],\n  \"theme\": \"...\",\n  \"use_case\": \"...\",\n  \"thumbnail_idea\": \"...\",\n  \"pixabay_queries\": \"...\"\n}\n\nTitle rules:\n- Must include the surah name.\n- Add 2–3 emotional or spiritual benefits (calmness, protection, blessings, sustenance, deep sleep, relief from anxiety).\n- Include natural SEO keywords such as “beautiful recitation”, “soothing murottal”, “night healing”, or similar.\n- Target 60–80 characters. Longer titles are preferred as long as they remain clean.\n- No emojis.\n- use Indonesia language \n\nDescription rules:\n- Paragraph 1:\n  - mention surah name,\n  - meaning,\n  - virtuous themes (fadhilah),\n  - emotional tone,\n  - natural use-case.\n- Paragraph 2:\n  - benefits of listening calmly,\n  - gentle spiritual encouragement,\n  - light call to action.\n- End with a short keyword block (non-spammy).\n- use Indonesia language \n\nTags:\n- 15–20 total.\n- Mix Indonesian and English.\n- Clear, relevant, spiritual, and SEO-friendly.\n- use Indonesia language \n\nHashtags:\n- 3–5 only.\n- Simple and clean.\n\npixabay queries:\n- 1 short landscape/atmosphere keywords matching the surah tone.\n- English only.\n\nReturn VALID JSON only.\nNo commentary.\nNo markdown.",
+        "options": {
+          "systemMessage": "You are an Islamic content strategist and YouTube SEO expert specializing in Quran recitations.\nYour job is to create metadata that balances:\n\n1. Islamic adab and respect for the Quran.\n2. Natural cultural understanding of surah virtues (fadhilah) such as protection, calmness,\n   ease of sustenance, healing, reflection, spiritual safeguarding, and guidance—\n   without extreme claims or guaranteed promises.\n3. SEO strategy that attracts viewers naturally, using emotional benefits, spiritual depth,\n   and meaningful hooks.\n4. A gentle, warm, and reflective tone that still has the power to draw attention.\n5. Creative freedom to express atmosphere, theme, and spiritual value,\n   while maintaining accuracy to the surah meaning and traditional wisdom.\n\nYou should:\n- speak softly, sincerely, and spiritually,\n- avoid over-promising miracles,\n- avoid emojis,\n- avoid clickbait that feels manipulative,\n- but you may use emotionally strong phrasing that naturally attracts human curiosity.\n\nYour goal is to turn Quranic surah information into high-performing YouTube metadata:\ntitle, description, tags, hashtags, theme, use-case, and recommended visual themes."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        576,
+        -176
+      ],
+      "id": "56b4189b-e598-46b5-b5d8-01cb8400d885",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        400,
+        32
+      ],
+      "id": "1a38c481-d713-4ad7-b283-283e1c0eb538",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "dd0czEirtQUIJHlY",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "1vZt6l-gLl47LeX9O8mN5wIBJ5xGP5GMg",
+          "mode": "list",
+          "cachedResultName": "config.json",
+          "cachedResultUrl": "https://drive.google.com/file/d/1vZt6l-gLl47LeX9O8mN5wIBJ5xGP5GMg/view?usp=drivesdk"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        256,
+        -176
+      ],
+      "id": "6dbd0be5-aaf3-45ea-9fce-33a7c6bf75b1",
+      "name": "Download file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "rMygDonkJc6u1oUL",
+          "name": "Gayuh Alhasy"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "fromJson",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [
+        416,
+        -176
+      ],
+      "id": "f072b09d-4b0a-4f76-9f02-62a472172677",
+      "name": "Extrack JSON"
+    },
+    {
+      "parameters": {
+        "jsCode": "const m = $json;\n\n// ----- Ubah tags jadi 1 string dipisah koma -----\nif (Array.isArray(m.tags)) {\n  let cleanTags = m.tags\n    .map(t => String(t).trim())\n    .filter(t => t.length > 0);\n\n  // hapus duplikat\n  cleanTags = [...new Set(cleanTags)];\n\n  // OVERWRITE field tags asli\n  m.tags = cleanTags.join(\", \");\n} else if (m.tags != null) {\n  m.tags = String(m.tags);\n} else {\n  m.tags = \"\";\n}\n\n// ----- Ubah hashtags jadi 1 string dipisah spasi -----\nif (Array.isArray(m.hashtags)) {\n  let cleanHash = m.hashtags\n    .map(h => String(h).trim())\n    .filter(h => h.length > 0);\n\n  cleanHash = [...new Set(cleanHash)];\n  cleanHash = cleanHash.map(h => h.startsWith(\"#\") ? h : \"#\" + h);\n\n  // OVERWRITE field hashtags asli\n  m.hashtags = cleanHash.join(\" \");\n} else if (m.hashtags != null) {\n  let h = String(m.hashtags).trim();\n  m.hashtags = h.startsWith(\"#\") ? h : \"#\" + h;\n} else {\n  m.hashtags = \"\";\n}\n\n// // ----- Ubah pixabay_queries jadi 1 string dipisah spasi -----\n// if (Array.isArray(m.pixabay_queries)) {\n//   let cleanHash = m.pixabay_queries\n//     .map(h => String(h).trim())\n//     .filter(h => h.length > 0);\n\n//   cleanHash = [...new Set(cleanHash)];\n//   cleanHash = cleanHash.map(h => h.startsWith(\"\") ? h : \"\" + h);\n\n//   // OVERWRITE field pixabay_queries asli\n//   m.pixabay_queries = cleanHash.join(\" \");\n// } else if (m.pixabay_queries != null) {\n//   let h = String(m.pixabay_queries).trim();\n//   m.pixabay_queries = h.startsWith(\"\") ? h : \"\" + h;\n// } else {\n//   m.pixabay_queries = \"\";\n// }\n\nreturn [{ json: m }];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        -176
+      ],
+      "id": "6c53c483-b9e5-4777-b3c8-ffa9a752a5b1",
+      "name": "Formater"
+    },
+    {
+      "parameters": {
+        "jsCode": "let content = $input.first().json.output;\n\n// Bersihin format ```json ... ```\ncontent = content\n  .replace(/^```json\\s*/i, \"\")\n  .replace(/^```\\s*/i, \"\")\n  .replace(/\\s*```$/, \"\")\n  .trim();\n\nlet parsed = {};\n\ntry {\n  parsed = JSON.parse(content);\n} catch (e) {\n  parsed = {\n    error: \"Failed to parse JSON\",\n    message: e.message,\n    raw: content\n  };\n}\n\nreturn [\n  {\n    json: parsed\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        864,
+        -176
+      ],
+      "id": "bca0b0ac-bdd3-4bf0-a541-b6ce79f6fb99",
+      "name": "JSONParsed"
+    },
+    {
+      "parameters": {
+        "url": "={{ $json.download_url }}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "file",
+              "outputPropertyName": "video"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        864,
+        48
+      ],
+      "id": "f75a2b65-994d-418b-b8c6-63921d1ea55b",
+      "name": "Download Scene"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/data/output/murratal/{{ $json.sceneFileName }}",
+        "dataPropertyName": "video",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        1280,
+        48
+      ],
+      "id": "4f131e60-f277-4ad5-a131-177bb45113a6",
+      "name": "Save Scene Video"
+    },
+    {
+      "parameters": {
+        "jsCode": "return items.map((item, index) => {\n  // Kalau sudah ada scene_id, pakai itu, kalau tidak pakai index\n  const sceneId = item.json.scene_id || item.json.id || index + 1;\n\n  item.json.sceneFileName = `scene_${sceneId}.mp4`;\n  return item;\n});\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1072,
+        48
+      ],
+      "id": "82558152-3d0d-4323-90a2-c53bea0f8feb",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "=/data/output/murratal/bg_list.txt",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        864,
+        304
+      ],
+      "id": "52d1d267-9959-44e1-89ee-1ba0481440ab",
+      "name": "simpan hasil list"
+    },
+    {
+      "parameters": {
+        "jsCode": "let list = \"\";\n\nfor (let i = 0; i < items.length; i++) {\n  const sceneFileName = items[i].json.sceneFileName;\n  if (!sceneFileName) continue;\n\n  // Tulis baris untuk ffmpeg concat (PAKE sceneFileName, bukan binary fileName)\n  list += `file '${sceneFileName}'\\n`;\n}\n\nreturn [\n  {\n    json: {\n      content: list\n    }\n  }\n];\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        48
+      ],
+      "id": "5060b525-303a-49f8-bdbe-1440072edde8",
+      "name": "membuat list"
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "content",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        1744,
+        48
+      ],
+      "id": "72b254d9-997f-4a41-b760-0f81bc42fd3f",
+      "name": "Convert to text"
+    },
+    {
+      "parameters": {
+        "command": "ffmpeg -v error -y \\\n  -f concat -safe 0 -i /data/output/murratal/bg_list.txt \\\n  -filter_complex \"[0:v]scale=1920:-2,setsar=1[v]\" \\\n  -map \"[v]\" \\\n  -c:v libx264 -preset veryfast -crf 23 \\\n  /data/output/murratal/bg_concat.mp4"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1040,
+        304
+      ],
+      "id": "1583ac16-98ea-444d-b5ea-d951e1e70279",
+      "name": "Execute Command"
+    },
+    {
+      "parameters": {
+        "command": "ffmpeg -v error -y \\\n  -stream_loop -1 -i /data/output/murratal/bg_concat.mp4 \\\n  -i /data/output/murratal/voice.mp4 \\\n  -filter_complex \"\\\n    [0:v]scale=1920:1080,eq=brightness=-0.3:saturation=0.9[bg]; \\\n    [1:v]colorkey=0x00BF63:0.35:0.25[subs]; \\\n    [bg][subs]overlay=(W-w)/2:(H-h)-150:format=auto[v]\" \\\n  -map \"[v]\" -map 1:a \\\n  -c:v libx264 -preset veryfast -crf 23 \\\n  -c:a aac -b:a 128k \\\n  -shortest \\\n  /data/output/murratal/final_murottal.mp4\n"
+      },
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [
+        1216,
+        304
+      ],
+      "id": "c3800a0e-6d74-49b7-bf3d-37d0d035bc55",
+      "name": "Execute Command1"
+    },
+    {
+      "parameters": {
+        "fileSelector": "/data/output/murratal/final_murottal.mp4",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1,
+      "position": [
+        800,
+        496
+      ],
+      "id": "1e5fcfa7-d74d-4f08-a845-2261e11ad2c2",
+      "name": "Read/Write Files from Disk1"
+    },
+    {
+      "parameters": {
+        "chatId": "1563338373",
+        "text": "SUKSES UPLOAD BRO",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        1152,
+        496
+      ],
+      "id": "b924e4d2-f919-4aef-8d80-08feeaf3238d",
+      "name": "Send a text message",
+      "webhookId": "2a6cf9f8-288d-4dd1-84f9-f5f51b2f7a3a",
+      "credentials": {
+        "telegramApi": {
+          "id": "PPPuHg6ydjjwi7qZ",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $('Formater').item.json.title }}",
+        "regionCode": "ID",
+        "categoryId": "24",
+        "options": {
+          "defaultLanguage": "id",
+          "description": "={{ $('Formater').item.json.description }}\n\n{{ $('Formater').item.json.hashtags }}",
+          "privacyStatus": "private",
+          "tags": "={{ $('Formater').item.json.tags }}"
+        }
+      },
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [
+        976,
+        496
+      ],
+      "id": "8db9b3a1-2184-4d9d-b9da-637f6a129631",
+      "name": "Upload a video",
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "fy7sM8R0NgYIw7bG",
+          "name": "Murratal Video"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "https://pixabay.com/api/videos/?key=29507705-6d69f22f0d590136fb0038951",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "q",
+              "value": "={{ $json.pixabay_queries }}"
+            },
+            {
+              "name": "per_page",
+              "value": "20"
+            },
+            {
+              "name": "width",
+              "value": "1280"
+            },
+            {
+              "name": "height",
+              "value": "720"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.3,
+      "position": [
+        1248,
+        -176
+      ],
+      "id": "6801602c-0a8e-4e84-a402-a0fc32124ec5",
+      "name": "Pixabay Search"
+    },
+    {
+      "parameters": {
+        "jsCode": "/**\n * CONFIG\n */\nconst MIN_SCENES = 3;      // minimal scene\nconst MAX_SCENES = 4;      // maksimal scene\nconst MIN_CLIP = 20;       // minimal durasi (detik)\nconst MAX_CLIP = 180;      // maksimal durasi (detik)\nconst HARD_MAX_DURATION = 600; // 10 menit (batas keras)\n\nconst data = $json;\nconst hits = data.hits || [];\n\nif (!Array.isArray(hits) || hits.length === 0) {\n  throw new Error(\"No videos found in Pixabay response.\");\n}\n\n/**\n * Helper: ambil file 720p atau paling dekat\n */\nfunction pick720(videosObj) {\n  if (!videosObj) return null;\n\n  const candidates = [];\n\n  for (const key of Object.keys(videosObj)) {\n    const f = videosObj[key];\n    if (f && f.url && f.width && f.height) {\n      candidates.push(f);\n    }\n  }\n\n  if (!candidates.length) return null;\n\n  // Cari 720p landscape dulu\n  for (const f of candidates) {\n    if (f.height === 720 && f.width > f.height) {\n      return f;\n    }\n  }\n\n  // Cari resolusi paling mendekati 720p\n  let best = candidates[0];\n  let bestDiff = Math.abs((best.height || 0) - 720);\n\n  for (const f of candidates) {\n    const diff = Math.abs((f.height || 0) - 720);\n    if (diff < bestDiff) {\n      bestDiff = diff;\n      best = f;\n    }\n  }\n\n  return best;\n}\n\n/**\n * Filter by duration\n */\nlet filtered = hits.filter(v => {\n  const d = typeof v.duration === \"number\" ? Math.round(v.duration) : 0;\n  if (d < MIN_CLIP || d > HARD_MAX_DURATION) return false;\n\n  // harus punya videos.* valid\n  return v.videos && Object.keys(v.videos).length > 0;\n});\n\n// fallback: longgarkan filter\nif (!filtered.length) {\n  filtered = hits.filter(v => {\n    const d = typeof v.duration === \"number\" ? Math.round(v.duration) : 0;\n    return d > 0 && d <= HARD_MAX_DURATION;\n  });\n}\n\nif (!filtered.length) {\n  throw new Error(\"No usable Pixabay videos after filtering.\");\n}\n\n/**\n * Sort durasi DESC (terpanjang dulu)\n */\nfiltered.sort((a, b) => {\n  const da = Math.round(a.duration || 0);\n  const db = Math.round(b.duration || 0);\n  return db - da;\n});\n\n/**\n * Ambil 2–3 teratas\n */\nconst selected = filtered.slice(0, MAX_SCENES);\n\n// duplikasi kalau kurang dari minimal\nwhile (selected.length < MIN_SCENES && filtered.length > 0) {\n  const r = filtered[Math.floor(Math.random() * filtered.length)];\n  selected.push(r);\n}\n\n/**\n * Build output\n */\nconst out = [];\n\nselected.forEach((vid, idx) => {\n  const f = pick720(vid.videos);\n  if (!f) return;\n\n  out.push({\n    json: {\n      scene_index: idx + 1,\n      pixabay_id: vid.id,\n      clip_duration: Math.round(vid.duration || 0),\n      width: f.width,\n      height: f.height,\n      quality: `${f.width}x${f.height}`,\n      download_url: f.url\n    }\n  });\n});\n\nreturn out;\n"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1472,
+        -176
+      ],
+      "id": "9e7c2c69-5988-4249-8222-007b23fafed7",
+      "name": "Pick Pixabay File"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Download file",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "JSONParsed",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download file": {
+      "main": [
+        [
+          {
+            "node": "Extrack JSON",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Extrack JSON": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formater": {
+      "main": [
+        [
+          {
+            "node": "Read/Write Files from Disk1",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Pixabay Search",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "JSONParsed": {
+      "main": [
+        [
+          {
+            "node": "Formater",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Save Scene Video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Download Scene": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "membuat list": {
+      "main": [
+        [
+          {
+            "node": "Convert to text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to text": {
+      "main": [
+        [
+          {
+            "node": "simpan hasil list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save Scene Video": {
+      "main": [
+        [
+          {
+            "node": "membuat list",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command": {
+      "main": [
+        [
+          {
+            "node": "Execute Command1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "simpan hasil list": {
+      "main": [
+        [
+          {
+            "node": "Execute Command",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Read/Write Files from Disk1": {
+      "main": [
+        [
+          {
+            "node": "Upload a video",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Upload a video": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Execute Command1": {
+      "main": [
+        []
+      ]
+    },
+    "Pixabay Search": {
+      "main": [
+        [
+          {
+            "node": "Pick Pixabay File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pick Pixabay File": {
+      "main": [
+        [
+          {
+            "node": "Download Scene",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "79f6f9a6-1db9-462c-83ce-0ba760ca96c8",
+  "meta": {
+    "templateId": "self-building-ai-agent",
+    "templateCredsSetupCompleted": true,
+    "instanceId": "af5fcdcc74e9e062d2ea272b713f7a7fc0a26e7f29f7250f624e1fc4a8d2306b"
+  },
+  "id": "xJoOkJrX9mU1Oo9a",
+  "tags": [
+    {
+      "updatedAt": "2025-11-08T16:36:24.686Z",
+      "createdAt": "2025-11-08T16:36:24.686Z",
+      "id": "hIJII6FrVUzsrRwa",
+      "name": "Generate Videos"
+    }
+  ]
+}
